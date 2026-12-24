@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b13">
+<title>Moneys Menu</title>
+<style>
+:root{color-scheme:dark;--bg:#06130e;--panel:#0b2118;--panel2:#102d20;--line:#23543b;--green:#58a879;--mint:#9bc9a9;--text:#e8f1e9;--muted:#9aafa0}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#163b29 0%,#081910 48%,#040c08 100%);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);display:grid;place-items:center;padding:22px}
+.shell{width:min(900px,100%);border:1px solid #2b6546;border-radius:24px;background:linear-gradient(145deg,#102a1dF2,#07170fF5);box-shadow:0 28px 90px #0009,0 0 55px #397b4b20;overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line);background:#0b2119}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#3e875c,#17452e);display:grid;place-items:center;font-weight:800;color:#eff9f0;letter-spacing:-1px}.brand h1{font-size:19px;margin:0;letter-spacing:.2px}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.status{font-size:12px;color:#a9cbb4;border:1px solid #315c42;border-radius:99px;padding:6px 10px}
+.layout{display:grid;grid-template-columns:190px 1fr;min-height:470px}.nav{padding:18px 12px;border-right:1px solid var(--line);background:#081a12}.nav button{width:100%;border:0;background:transparent;color:#a8bcae;text-align:left;padding:12px 13px;margin:3px 0;border-radius:11px;font:inherit;cursor:pointer}.nav button.active,.nav button:hover{background:#183b29;color:#eff9f0}.nav button.active{box-shadow:inset 3px 0 #70b78a}.content{padding:26px}.heading{display:flex;justify-content:space-between;gap:12px;align-items:start;margin-bottom:20px}.heading h2{margin:0;font-size:23px}.heading p{margin:5px 0 0;color:var(--muted)}.tag{font-size:11px;color:#b5d6bf;background:#173b28;border:1px solid #2a6241;border-radius:99px;padding:5px 9px;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.card{background:linear-gradient(145deg,#122d20,#0b2017);border:1px solid #244b34;border-radius:15px;padding:16px}.card h3{margin:0 0 5px;font-size:15px}.card p{margin:0;color:var(--muted);font-size:13px}.setting{display:flex;align-items:center;justify-content:space-between;gap:14px}.switch{width:44px;height:25px;border:1px solid #416b50;background:#183a28;border-radius:99px;padding:3px;cursor:pointer;flex:none}.switch:after{content:"";display:block;width:17px;height:17px;border-radius:50%;background:#a2b8a8;transition:.15s}.switch[aria-checked=true]{background:#34764d}.switch[aria-checked=true]:after{transform:translateX(18px);background:#e2f3e5}.action{border:1px solid #3d7650;background:#173c29;color:#e8f1e9;border-radius:10px;padding:9px 12px;font:inherit;cursor:pointer}.action:hover{background:#205337}.range{width:120px;accent-color:#68a982}.footer{border-top:1px solid var(--line);padding:13px 22px;color:#829b89;font-size:11px;display:flex;justify-content:space-between;gap:10px}
+.notice{margin-top:16px;padding:12px 14px;border:1px solid #355b40;background:#10291c;border-radius:12px;color:#b9cdbd;font-size:12px}
+@media(max-width:620px){body{padding:10px}.layout{grid-template-columns:1fr}.nav{display:grid;grid-template-columns:repeat(2,1fr);border-right:0;border-bottom:1px solid var(--line)}.content{padding:19px}.cards{grid-template-columns:1fr}.top{padding:16px}.footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<main class="shell" aria-label="Moneys Menu prototype">
+<header class="top"><div class="brand"><div class="mark">M</div><div><h1>Moneys Menu</h1><p>Standalone interface prototype</p></div></div><span class="status">LOCAL PREVIEW</span></header>
+<div class="layout">
+<nav class="nav" aria-label="Menu sections">
+<button class="active" data-tab="home">Overview</button><button data-tab="movement">Movement</button><button data-tab="visuals">Visuals</button><button data-tab="player">Player</button><button data-tab="settings">Settings</button>
+</nav>
+<section class="content" id="panel" aria-live="polite"></section>
+</div>
+<footer class="footer"><span>Moneys Menu · UI concept</span><span>Preview only — no game injection or online-game modifications</span></footer>
+</main>
+<script>
+const panel=document.querySelector('#panel');
+const pages={
+home:{title:'Welcome',sub:'A clean, dark-green menu concept.',cards:[['Simple layout','A compact panel with clear sections.'],['Controller-friendly','Large controls designed for easy selection.'],['Color theme','Forest greens with soft mint highlights.'],['Standalone preview','This page runs on its own in a browser.']]},
+movement:{title:'Movement',sub:'Interface settings for a future permitted experience.',cards:[['Cursor speed','Adjust how quickly the menu pointer moves.','range'],['Button size','Choose comfortable control sizing.','toggle'],['Smooth navigation','Use gentle transitions between sections.','toggle']]},
+visuals:{title:'Visuals',sub:'Customize the appearance of this menu.',cards:[['Dark green theme','Keep the interface in forest-green shades.','toggle'],['Soft transparency','Preview a subtle glass-like panel.','toggle'],['Show section labels','Keep navigation text visible.','toggle']]},
+player:{title:'Player',sub:'Local profile display options.',cards:[['Show profile card','Display a local demo profile card.','toggle'],['Compact profile','Use a smaller profile layout.','toggle']]},
+settings:{title:'Settings',sub:'Prototype preferences.',cards:[['Sound feedback','Toggle optional interface feedback.','toggle'],['Reset preview','Restore the demo controls.','button'],['About','Moneys Menu is a standalone UI prototype.']]}
+};
+function render(key){const p=pages[key];document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===key));panel.innerHTML='<div class="heading"><div><h2>'+p.title+'</h2><p>'+p.sub+'</p></div><span class="tag">MONEYS MENU</span></div><div class="cards">'+p.cards.map((c,i)=>'<article class="card"><div class="setting"><div><h3>'+c[0]+'</h3><p>'+c[1]+'</p></div>'+control(c[2],key,i)+'</div></article>').join('')+'</div><div class="notice">This is a visual prototype. It does not connect to or alter any game.</div>';panel.querySelectorAll('.switch').forEach(el=>el.addEventListener('click',()=>el.setAttribute('aria-checked',el.getAttribute('aria-checked')!=='true')));const reset=panel.querySelector('[data-reset]');if(reset)reset.addEventListener('click',()=>render('home'))}
+function control(type,key,i){if(type==='toggle')return '<button class="switch" role="switch" aria-checked="false" aria-label="Toggle '+key+' option '+i+'"></button>';if(type==='range')return '<input class="range" type="range" min="1" max="10" value="5" aria-label="Cursor speed">';if(type==='button')return '<button class="action" data-reset>Reset</button>';return ''}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>render(b.dataset.tab)));
+document.addEventListener('keydown',e=>{const keys=['home','movement','visuals','player','settings'];if(e.key>='1'&&e.key<='5')render(keys[Number(e.key)-1])});
+render('home');
+</script>
+</body></html>
